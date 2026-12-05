@@ -1,0 +1,13 @@
+target/
+data/
+uploads/
+.tools/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.swp
+.DS_Store
+Thumbs.db
