@@ -1,7 +1,9 @@
 package com.kitchentable.user;
 
+import com.kitchentable.activity.ActivityService;
+import com.kitchentable.activity.ActivityType;
 import com.kitchentable.config.Messages;
-import com.kitchentable.settings.SystemSettingRepository;
+import com.kitchentable.settings.SettingsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,24 +15,24 @@ import java.util.Locale;
 public class AccountService {
 
     private final UserRepository userRepository;
-    private final SystemSettingRepository settingRepository;
+    private final SettingsService settingsService;
+    private final ActivityService activityService;
     private final PasswordEncoder passwordEncoder;
 
     public AccountService(
             UserRepository userRepository,
-            SystemSettingRepository settingRepository,
+            SettingsService settingsService,
+            ActivityService activityService,
             PasswordEncoder passwordEncoder
     ) {
         this.userRepository = userRepository;
-        this.settingRepository = settingRepository;
+        this.settingsService = settingsService;
+        this.activityService = activityService;
         this.passwordEncoder = passwordEncoder;
     }
 
-    @Transactional(readOnly = true)
     public boolean isRegistrationOpen() {
-        return settingRepository.findById("registration.open")
-                .map(s -> Boolean.parseBoolean(s.getValue()))
-                .orElse(true);
+        return settingsService.current().registrationOpen();
     }
 
     @Transactional
@@ -58,7 +60,9 @@ public class AccountService {
         user.setPasswordHash(passwordEncoder.encode(form.password()));
         user.setRole(Role.USER);
         user.setEnabled(true);
-        return userRepository.save(user);
+        User saved = userRepository.save(user);
+        activityService.record(ActivityType.USER_REGISTERED, saved, null, "Registered account");
+        return saved;
     }
 
     public static class RegistrationClosedException extends RuntimeException {

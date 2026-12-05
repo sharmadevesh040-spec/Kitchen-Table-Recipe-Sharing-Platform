@@ -2,7 +2,7 @@
 
 - [x] (a) pom, config, entities, repositories
 - [x] (b) security and accounts
-- [ ] (c) settings and activity log
+- [x] (c) settings and activity log
 - [ ] (d) recipe sharing, photos, My recipes, user dashboard
 - [ ] (e) discovery, ratings, comments
 - [ ] (f) admin users, recipes, settings

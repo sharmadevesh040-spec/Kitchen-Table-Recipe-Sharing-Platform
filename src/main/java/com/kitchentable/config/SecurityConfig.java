@@ -1,5 +1,7 @@
 package com.kitchentable.config;
 
+import com.kitchentable.activity.ActivityService;
+import com.kitchentable.activity.ActivityType;
 import com.kitchentable.user.ActiveUserRefreshFilter;
 import com.kitchentable.user.AppUserPrincipal;
 import com.kitchentable.user.Role;
@@ -123,12 +125,21 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationSuccessHandler loginSuccessHandler() {
+    public AuthenticationSuccessHandler loginSuccessHandler(ActivityService activityService) {
         return (request, response, authentication) -> {
             String target = "/recipes";
-            if (authentication.getPrincipal() instanceof AppUserPrincipal principal
-                    && principal.getRole() == Role.ADMIN) {
-                target = "/admin";
+            if (authentication.getPrincipal() instanceof AppUserPrincipal principal) {
+                activityService.record(
+                        ActivityType.USER_LOGGED_IN,
+                        principal.getId(),
+                        principal.getDisplayName(),
+                        null,
+                        null,
+                        "Signed in"
+                );
+                if (principal.getRole() == Role.ADMIN) {
+                    target = "/admin";
+                }
             }
             response.sendRedirect(request.getContextPath() + target);
         };

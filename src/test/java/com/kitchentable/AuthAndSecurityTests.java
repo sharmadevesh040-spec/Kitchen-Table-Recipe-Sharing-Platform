@@ -1,6 +1,8 @@
 package com.kitchentable;
 
+import com.kitchentable.activity.ActivityLogRepository;
 import com.kitchentable.config.Messages;
+import com.kitchentable.settings.SettingsService;
 import com.kitchentable.settings.SystemSetting;
 import com.kitchentable.settings.SystemSettingRepository;
 import com.kitchentable.user.Role;
@@ -41,12 +43,20 @@ class AuthAndSecurityTests {
     private SystemSettingRepository settingRepository;
 
     @Autowired
+    private SettingsService settingsService;
+
+    @Autowired
+    private ActivityLogRepository activityLogRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @BeforeEach
     void cleanDatabase() {
+        activityLogRepository.deleteAll();
         userRepository.deleteAll();
         settingRepository.deleteAll();
+        settingsService.refreshCache();
     }
 
     @Test
@@ -122,6 +132,7 @@ class AuthAndSecurityTests {
     @Test
     void closedRegistrationRefusesGetFormAndPost() throws Exception {
         settingRepository.save(new SystemSetting("registration.open", "false"));
+        settingsService.refreshCache();
 
         mockMvc.perform(get("/register"))
                 .andExpect(status().isOk())
