@@ -6,6 +6,6 @@
 - [x] (d) recipe sharing, photos, My recipes, user dashboard
 - [x] (e) discovery, ratings, comments
 - [x] (f) admin users, recipes, settings
-- [ ] (g) admin statistics and live activity
+- [x] (g) admin statistics and live activity
 - [ ] (h) seed data, styling, error pages
 - [ ] (i) remaining tests, README, final checks

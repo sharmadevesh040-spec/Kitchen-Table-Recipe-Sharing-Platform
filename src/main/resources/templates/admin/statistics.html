@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Recipe statistics')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div class="container admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar(${activeNav})}"></aside>
+    <main id="main" class="admin-main" data-stats-url="/admin/statistics/data">
+        <h1>Recipe statistics</h1>
+
+        <section class="charts-grid" aria-label="Recipe charts">
+            <div class="card chart-card">
+                <h2>Submissions per day (30 days)</h2>
+                <canvas id="chart-submissions" aria-label="Submissions per day"></canvas>
+                <p class="chart-fallback muted" hidden>Chart library could not load. See the tables below.</p>
+            </div>
+            <div class="card chart-card">
+                <h2>Comments per day (30 days)</h2>
+                <canvas id="chart-comments" aria-label="Comments per day"></canvas>
+                <p class="chart-fallback muted" hidden>Chart library could not load. See the tables below.</p>
+            </div>
+            <div class="card chart-card">
+                <h2>Rating distribution</h2>
+                <canvas id="chart-ratings" aria-label="Rating distribution"></canvas>
+                <p class="chart-fallback muted" hidden>Chart library could not load. See the tables below.</p>
+            </div>
+            <div class="card chart-card">
+                <h2>Recipes by status</h2>
+                <canvas id="chart-status" aria-label="Recipes by status"></canvas>
+                <p class="chart-fallback muted" hidden>Chart library could not load. See the tables below.</p>
+            </div>
+        </section>
+
+        <section class="card section-block">
+            <h2>Top-rated recipes (at least 2 ratings)</h2>
+            <p th:if="${#lists.isEmpty(tables.topRated)}" class="muted">No recipes have at least 2 ratings yet.</p>
+            <div th:unless="${#lists.isEmpty(tables.topRated)}" class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Recipe</th>
+                        <th>Author</th>
+                        <th class="num">Average rating</th>
+                        <th class="num">Ratings</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="row : ${tables.topRated}">
+                        <td><a th:href="@{/recipes/{id}(id=${row.id})}" th:text="${row.title}">Recipe</a></td>
+                        <td th:text="${row.authorName}">Author</td>
+                        <td class="num" th:text="${row.averageRatingText}">4.50</td>
+                        <td class="num" th:text="${row.ratingCount}">2</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card section-block">
+            <h2>Most commented recipes</h2>
+            <p th:if="${#lists.isEmpty(tables.mostCommented)}" class="muted">No approved recipes yet.</p>
+            <div th:unless="${#lists.isEmpty(tables.mostCommented)}" class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Recipe</th>
+                        <th>Author</th>
+                        <th class="num">Comments</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="row : ${tables.mostCommented}">
+                        <td><a th:href="@{/recipes/{id}(id=${row.id})}" th:text="${row.title}">Recipe</a></td>
+                        <td th:text="${row.authorName}">Author</td>
+                        <td class="num" th:text="${row.commentCount}">0</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card section-block">
+            <h2>Submissions per category</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th class="num">Total</th>
+                        <th class="num">Approved</th>
+                        <th class="num">Pending</th>
+                        <th class="num">Rejected</th>
+                        <th class="num">Approval rate</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="row : ${tables.categoryBreakdown}">
+                        <td th:text="${row.categoryLabel}">Main course</td>
+                        <td class="num" th:text="${row.total}">0</td>
+                        <td class="num" th:text="${row.approved}">0</td>
+                        <td class="num" th:text="${row.pending}">0</td>
+                        <td class="num" th:text="${row.rejected}">0</td>
+                        <td class="num" th:text="${row.approvalRate}">0%</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+<script defer th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -3,6 +3,8 @@ package com.kitchentable.feedback;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
 import java.util.List;
@@ -24,4 +26,7 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
     void deleteByUserId(Long userId);
 
     void deleteByRecipeAuthorId(Long authorId);
+
+    @Query("select c.createdAt from Comment c where c.createdAt >= :since")
+    List<Instant> findCreatedAtSince(@Param("since") Instant since);
 }

@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -79,4 +80,34 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long>, JpaSpecif
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update Recipe r set r.reviewedBy = null where r.reviewedBy.id = :userId")
     void clearReviewedByUserId(@Param("userId") Long userId);
+
+    @Query("select r.createdAt from Recipe r where r.createdAt >= :since")
+    List<Instant> findCreatedAtSince(@Param("since") Instant since);
+
+    @Query("select r.status, count(r.id) from Recipe r group by r.status")
+    List<Object[]> countGroupedByStatus();
+
+    @Query("select r.category, r.status, count(r.id) from Recipe r group by r.category, r.status")
+    List<Object[]> countGroupedByCategoryAndStatus();
+
+    @EntityGraph(attributePaths = {"author"})
+    @Query("""
+            select r from Recipe r
+            where r.status = com.kitchentable.recipe.RecipeStatus.APPROVED
+              and (select count(rt.id) from Rating rt where rt.recipe = r) >= 2
+            order by (select coalesce(avg(rt.stars * 1.0), 0.0) from Rating rt where rt.recipe = r) desc,
+                     (select count(rt.id) from Rating rt where rt.recipe = r) desc,
+                     r.title asc
+            """)
+    List<Recipe> findTopRatedApproved(Pageable pageable);
+
+    @EntityGraph(attributePaths = {"author"})
+    @Query("""
+            select r from Recipe r
+            where r.status = com.kitchentable.recipe.RecipeStatus.APPROVED
+              and (select count(c.id) from Comment c where c.recipe = r) > 0
+            order by (select count(c.id) from Comment c where c.recipe = r) desc,
+                     r.createdAt desc
+            """)
+    List<Recipe> findMostCommentedApproved(Pageable pageable);
 }
