@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Access denied')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container narrow">
+    <div class="card error-card">
+        <p class="eyebrow">403 Forbidden</p>
+        <h1>You do not have access to this page</h1>
+        <p>Your account does not have permission to view or perform this action.</p>
+        <p><a th:href="@{/recipes}" class="btn btn-primary">Browse recipes</a></p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle + ' - ' + site.siteName}">Kitchen Table</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:fragment="header" class="site-header">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="container header-inner">
+        <a class="brand" th:href="@{/recipes}" th:text="${site.siteName}">Kitchen Table</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a th:href="@{/recipes}">Recipes</a>
+            <a sec:authorize="hasRole('USER')" th:href="@{/recipes/new}">Share recipe</a>
+            <a sec:authorize="hasRole('USER')" th:href="@{/my}">My dashboard</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Admin</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/login}">Sign in</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/register}">Register</a>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="btn-link">Sign out</button>
+            </form>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container footer-inner">
+        <span th:text="${site.siteName}">Kitchen Table</span>
+        <span class="muted">Home cooking shared by the community</span>
+    </div>
+</footer>
+</body>
+</html>

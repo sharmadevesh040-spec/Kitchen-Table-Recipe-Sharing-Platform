@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="textField(fieldName, labelText, inputType, autocompleteAttr)" class="form-field">
+    <label th:for="${fieldName}" th:text="${labelText}">Field</label>
+    <input th:if="${inputType == 'password'}"
+           th:id="${fieldName}"
+           th:name="${fieldName}"
+           type="password"
+           th:attr="autocomplete=${autocompleteAttr}"
+           th:classappend="${#fields.hasErrors(fieldName)} ? ' input-error' : ''">
+    <input th:unless="${inputType == 'password'}"
+           th:id="${fieldName}"
+           th:name="${fieldName}"
+           th:type="${inputType}"
+           th:value="*{__${fieldName}__}"
+           th:attr="autocomplete=${autocompleteAttr}"
+           th:classappend="${#fields.hasErrors(fieldName)} ? ' input-error' : ''">
+    <p class="field-error" th:if="${#fields.hasErrors(fieldName)}" th:errors="*{__${fieldName}__}"></p>
+</div>
+</body>
+</html>

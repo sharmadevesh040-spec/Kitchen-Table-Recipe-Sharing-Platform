@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container narrow">
+    <h1>Create an account</h1>
+    <div th:replace="~{fragments/flash :: messages}"></div>
+
+    <div th:if="${!registrationOpen}" class="card">
+        <p>Registration is currently closed.</p>
+    </div>
+
+    <form th:if="${registrationOpen}" th:action="@{/register}" th:object="${form}" method="post" class="card form-card">
+        <div th:replace="~{fragments/form-field :: textField('name', 'Name', 'text', 'name')}"></div>
+        <div th:replace="~{fragments/form-field :: textField('email', 'Email', 'email', 'email')}"></div>
+        <div th:replace="~{fragments/form-field :: textField('password', 'Password (8 or more characters)', 'password', 'new-password')}"></div>
+        <div th:replace="~{fragments/form-field :: textField('confirmPassword', 'Confirm password', 'password', 'new-password')}"></div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create account</button>
+            <a th:href="@{/login}" class="btn btn-secondary">Already have an account</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

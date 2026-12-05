@@ -1,7 +1,7 @@
 # Kitchen Table Implementation Plan
 
 - [x] (a) pom, config, entities, repositories
-- [ ] (b) security and accounts
+- [x] (b) security and accounts
 - [ ] (c) settings and activity log
 - [ ] (d) recipe sharing, photos, My recipes, user dashboard
 - [ ] (e) discovery, ratings, comments

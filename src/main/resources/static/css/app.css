@@ -1,0 +1,19 @@
+:root {
+  --bg-paper: #FAF8F4;
+  --bg-card: #FFFFFF;
+  --ink: #26231F;
+  --ink-soft: #6A635B;
+  --line: #E3DDD2;
+  --accent: #B5382A;
+  --accent-hover: #962C20;
+  --approved: #3F6B3A;
+  --pending: #8A5E0F;
+  --rejected: #7D2424;
+}
+body {
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  margin: 0;
+}
