@@ -7,5 +7,5 @@
 - [x] (e) discovery, ratings, comments
 - [x] (f) admin users, recipes, settings
 - [x] (g) admin statistics and live activity
-- [ ] (h) seed data, styling, error pages
+- [x] (h) seed data, styling, error pages
 - [ ] (i) remaining tests, README, final checks

@@ -1,0 +1,391 @@
+[
+  {
+    "title": "Aloo paratha",
+    "summary": "Crisp whole-wheat flatbreads stuffed with spiced mashed potatoes, green chilli, and fresh coriander.",
+    "category": "BREAKFAST",
+    "difficulty": "MEDIUM",
+    "prepMinutes": 25,
+    "cookMinutes": 20,
+    "servings": 4,
+    "authorIndex": 0,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "2 cups whole wheat flour (atta)",
+      "3 medium potatoes, boiled and peeled",
+      "1 green chilli, finely chopped",
+      "2 tbsp fresh coriander, finely chopped",
+      "1/2 tsp roasted cumin powder",
+      "1/2 tsp dry mango powder (amchur)",
+      "3 tbsp ghee for frying",
+      "Salt to taste"
+    ],
+    "instructions": [
+      "Knead the whole wheat flour with 3/4 cup water and a pinch of salt into a soft dough, cover, and rest for 15 minutes.",
+      "Mash the boiled potatoes until smooth with no lumps, then mix in the green chilli, coriander, cumin powder, amchur, and salt.",
+      "Divide the dough and potato filling into 8 equal balls each.",
+      "Roll one dough ball into a 4-inch circle, place a potato ball in the centre, seal the edges, and gently roll into a 7-inch disc dusted with dry flour.",
+      "Cook on a hot cast-iron tawa for 1 minute, flip, brush with ghee, flip again, and press gently until golden brown spots appear on both sides."
+    ]
+  },
+  {
+    "title": "Masala dosa",
+    "summary": "Thin fermented rice and lentil crepes filled with turmeric-spiced onion and potato masala.",
+    "category": "BREAKFAST",
+    "difficulty": "HARD",
+    "prepMinutes": 30,
+    "cookMinutes": 25,
+    "servings": 4,
+    "authorIndex": 2,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "3 cups fermented dosa batter",
+      "4 medium potatoes, boiled and roughly mashed",
+      "2 medium onions, thinly sliced",
+      "1 tsp mustard seeds",
+      "1 tbsp chana dal",
+      "10 fresh curry leaves",
+      "1/2 tsp turmeric powder",
+      "2 tbsp neutral oil plus extra for crisping"
+    ],
+    "instructions": [
+      "Heat 2 tbsp oil in a wide pan, add mustard seeds and chana dal, and let the seeds pop before adding curry leaves and sliced onions.",
+      "Cook the onions on medium heat for 6 minutes until soft and translucent, then stir in turmeric and salt.",
+      "Fold in the boiled potatoes with 3 tbsp water, mash lightly to bring the filling together, and cook for 3 minutes.",
+      "Heat a flat iron griddle until hot, pour a ladle of batter in the centre, and spiral outward with the back of the ladle into a thin circle.",
+      "Drizzle 1 tsp oil around the edges; once crisp and golden underneath, spoon potato masala down the middle and fold."
+    ]
+  },
+  {
+    "title": "Poha",
+    "summary": "Light flattened rice breakfast tempered with mustard seeds, curry leaves, turmeric, and toasted peanuts.",
+    "category": "BREAKFAST",
+    "difficulty": "EASY",
+    "prepMinutes": 10,
+    "cookMinutes": 12,
+    "servings": 3,
+    "authorIndex": 0,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "2 cups thick flattened rice (poha)",
+      "1/3 cup raw peanuts",
+      "1 medium onion, finely chopped",
+      "1 small potato, diced small",
+      "1 tsp mustard seeds",
+      "8 curry leaves",
+      "1/2 tsp turmeric powder",
+      "1 tbsp lemon juice and 2 tbsp chopped coriander"
+    ],
+    "instructions": [
+      "Rinse the poha in a colander under running water for 20 seconds, drain thoroughly, and toss gently with turmeric and salt.",
+      "Heat 2 tbsp oil in a wide skillet and fry the peanuts on low heat until crisp, then lift them out to a small bowl.",
+      "In the same oil, crackle mustard seeds and curry leaves, then saute diced potatoes and onions for 6 minutes until the potatoes are tender.",
+      "Tip in the softened poha, toss gently so the grains stay separate, cover on the lowest heat for 2 minutes, and turn off the flame.",
+      "Finish with lemon juice, chopped coriander, and the fried peanuts right before serving."
+    ]
+  },
+  {
+    "title": "Dal tadka",
+    "summary": "Yellow pigeon peas and red lentils simmered soft and finished with a sizzling garlic and cumin ghee tempering.",
+    "category": "MAIN_COURSE",
+    "difficulty": "EASY",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "servings": 4,
+    "authorIndex": 1,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "3/4 cup toor dal (split pigeon peas)",
+      "1/4 cup masoor dal (red lentils)",
+      "1 medium tomato, finely chopped",
+      "1/2 tsp turmeric powder",
+      "2 tbsp ghee",
+      "1 tsp cumin seeds",
+      "5 cloves garlic, thinly sliced",
+      "2 dried red chillies and 1/2 tsp Kashmiri chilli powder"
+    ],
+    "instructions": [
+      "Rinse both lentils together three times until the water runs clear, then cook with 3 cups water, tomato, turmeric, and salt until completely soft.",
+      "Whisk the cooked dal lightly so it becomes creamy, adding hot water if needed for a pouring consistency.",
+      "Warm ghee in a small tadka pan and add cumin seeds, dried red chillies, and sliced garlic.",
+      "Once the garlic turns golden at the edges, take the pan off the heat, stir in Kashmiri chilli powder, and immediately pour over the hot dal.",
+      "Cover for 1 minute to trap the aroma, garnish with coriander, and serve with steamed rice or roti."
+    ]
+  },
+  {
+    "title": "Paneer butter masala",
+    "summary": "Soft paneer cubes simmered in a velvety tomato, cashew, and butter gravy scented with kasuri methi.",
+    "category": "MAIN_COURSE",
+    "difficulty": "MEDIUM",
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "servings": 4,
+    "authorIndex": 3,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "250 g paneer, cut into 1-inch cubes",
+      "4 ripe tomatoes, roughly chopped",
+      "12 raw whole cashews",
+      "3 tbsp unsalted butter",
+      "1 tbsp ginger-garlic paste",
+      "1 tsp Kashmiri red chilli powder",
+      "1 tsp crushed dried fenugreek leaves (kasuri methi)",
+      "3 tbsp heavy cream and salt to taste"
+    ],
+    "instructions": [
+      "Simmer the tomatoes, cashews, and 1/2 cup water in a saucepan for 10 minutes until the tomatoes collapse, then cool slightly and blend until silky smooth.",
+      "Melt 2 tbsp butter in a heavy pan over medium-low heat and saute ginger-garlic paste for 1 minute without browning.",
+      "Pour in the strained tomato-cashew puree, chilli powder, and salt, then simmer gently for 10 minutes until the sauce thickens and glosses over.",
+      "Add the remaining butter, paneer cubes, 1/3 cup warm water, and crushed kasuri methi, simmering for 4 minutes.",
+      "Swirl in the cream off the heat and serve warm with naan or jeera rice."
+    ]
+  },
+  {
+    "title": "Chole",
+    "summary": "Slow-simmered chickpeas cooked in a spiced onion-tomato masala with roasted cumin and tea-darkened depth.",
+    "category": "MAIN_COURSE",
+    "difficulty": "MEDIUM",
+    "prepMinutes": 20,
+    "cookMinutes": 40,
+    "servings": 4,
+    "authorIndex": 1,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "1.5 cups dried chickpeas, soaked overnight",
+      "1 black tea bag for boiling",
+      "2 medium onions, finely grated",
+      "3 ripe tomatoes, pureed",
+      "1 tbsp ginger-garlic paste",
+      "1.5 tbsp chole masala spice blend",
+      "1 tsp roasted cumin powder and 1/2 tsp amchur",
+      "3 tbsp mustard oil or neutral oil"
+    ],
+    "instructions": [
+      "Boil the soaked chickpeas with fresh water, 1 tsp salt, and the tea bag until tender when pressed between your fingers; discard the tea bag and reserve the cooking liquid.",
+      "Heat oil in a wide Dutch oven, fry the grated onions for 10 minutes until deep golden brown, then cook ginger-garlic paste for 2 minutes.",
+      "Add tomato puree, chole masala, cumin powder, and salt, cooking until the oil separates cleanly from the masala.",
+      "Tip in the chickpeas along with 1.5 cups of the dark cooking liquid, lightly mashing a spoonful of chickpeas to thicken the gravy.",
+      "Simmer uncovered for 12 minutes, finish with amchur and fresh ginger juliennes, and serve hot."
+    ]
+  },
+  {
+    "title": "Chicken biryani",
+    "summary": "Layered fragrant basmati rice and yogurt-marinated spiced chicken steamed gently under a sealed lid.",
+    "category": "MAIN_COURSE",
+    "difficulty": "HARD",
+    "prepMinutes": 45,
+    "cookMinutes": 45,
+    "servings": 6,
+    "authorIndex": 3,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "750 g bone-in chicken pieces",
+      "2 cups aged long-grain basmati rice, soaked 30 minutes",
+      "3/4 cup plain full-fat yogurt",
+      "3 large onions, thinly sliced and fried crisp",
+      "2 tbsp ginger-garlic paste",
+      "1/2 cup chopped mint and coriander leaves",
+      "4 green cardamom pods, 1 bay leaf, 1-inch cinnamon stick",
+      "Pinch of saffron soaked in 3 tbsp warm milk"
+    ],
+    "instructions": [
+      "Marinate the chicken for at least 30 minutes with yogurt, ginger-garlic paste, half the fried onions, mint, coriander, 1 tsp chilli powder, 1.5 tsp garam masala, and salt.",
+      "Boil soaked basmati rice in salted water with the whole cardamom, bay leaf, and cinnamon until 75% cooked (each grain still has a slight bite), then drain.",
+      "Spread the marinated chicken evenly in the bottom of a heavy-bottomed pot and cook uncovered on medium heat for 6 minutes until sizzling.",
+      "Layer the par-cooked rice over the chicken, scatter the remaining fried onions, herbs, 2 tbsp ghee, and drizzle the saffron milk across the top.",
+      "Seal the pot tightly with foil and a lid, cook on high for 3 minutes, then lower the heat to minimum (dum) for 22 minutes before resting 10 minutes."
+    ]
+  },
+  {
+    "title": "Pasta arrabbiata",
+    "summary": "Penne tossed in a bright, punchy tomato sauce infused with sweet garlic and crushed red chilli flakes.",
+    "category": "MAIN_COURSE",
+    "difficulty": "EASY",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "servings": 3,
+    "authorIndex": 4,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "300 g penne rigate",
+      "400 g crushed San Marzano tomatoes",
+      "4 cloves garlic, thinly sliced",
+      "1 tsp crushed red pepper flakes",
+      "3 tbsp extra-virgin olive oil",
+      "Handful of fresh basil leaves, torn",
+      "Salt for pasta water and sauce"
+    ],
+    "instructions": [
+      "Bring a large pot of well-salted water to a rolling boil and cook the penne until 1 minute shy of al dente.",
+      "Meanwhile, warm the olive oil in a wide skillet over medium-low heat and gently cook the sliced garlic and red pepper flakes for 2 minutes until fragrant, not brown.",
+      "Pour in the crushed tomatoes with a pinch of salt and simmer briskly for 10 minutes until thickened slightly.",
+      "Transfer the pasta straight into the sauce with 1/3 cup starchy pasta cooking water and toss vigorously for 1 minute so the sauce clings.",
+      "Take off the heat, fold in torn basil leaves, and serve immediately."
+    ]
+  },
+  {
+    "title": "Shakshuka",
+    "summary": "Eggs gently poached directly in a spiced skillet sauce of sweet peppers, ripe tomatoes, and cumin.",
+    "category": "BREAKFAST",
+    "difficulty": "EASY",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "servings": 3,
+    "authorIndex": 4,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "4 large eggs",
+      "1 red bell pepper, diced",
+      "1 medium onion, diced",
+      "400 g chopped ripe tomatoes",
+      "3 cloves garlic, minced",
+      "1 tsp ground cumin and 1 tsp sweet paprika",
+      "2 tbsp olive oil and fresh parsley"
+    ],
+    "instructions": [
+      "Warm olive oil in a wide skillet and saute the onion and bell pepper with a pinch of salt for 7 minutes until soft.",
+      "Stir in garlic, cumin, and paprika and cook for 45 seconds until aromatic.",
+      "Pour in the tomatoes, season with salt and black pepper, and simmer for 8 minutes until thick enough to hold a spoon mark.",
+      "Make four shallow wells in the sauce, crack one egg into each well, cover the pan, and cook on low heat for 5 to 6 minutes until whites set and yolks remain runny.",
+      "Scatter chopped parsley over the skillet and serve straight to the table with crusty bread."
+    ]
+  },
+  {
+    "title": "Banana bread",
+    "summary": "Moist, tender loaf cake made with very ripe mashed bananas, brown sugar, melted butter, and toasted walnuts.",
+    "category": "DESSERT",
+    "difficulty": "EASY",
+    "prepMinutes": 15,
+    "cookMinutes": 55,
+    "servings": 8,
+    "authorIndex": 2,
+    "status": "APPROVED",
+    "rejectionReason": null,
+    "ingredients": [
+      "3 very ripe spotted bananas, mashed smooth",
+      "1/3 cup melted unsalted butter, cooled slightly",
+      "2/3 cup light brown sugar",
+      "1 large egg, room temperature",
+      "1 tsp vanilla extract",
+      "1.5 cups all-purpose flour",
+      "1 tsp baking soda and 1/4 tsp fine salt",
+      "1/2 cup chopped toasted walnuts (optional)"
+    ],
+    "instructions": [
+      "Heat the oven to 175 C (350 F) and line a 9x5-inch loaf pan with parchment paper.",
+      "Whisk mashed bananas and melted butter in a large bowl, then stir in the brown sugar, egg, and vanilla until uniform.",
+      "Sprinkle the baking soda, salt, and flour over the wet mixture and fold gently with a spatula just until no dry streaks remain; fold in walnuts.",
+      "Scrape the batter into the prepared pan and bake for 50 to 55 minutes until a skewer inserted in the centre comes out clean.",
+      "Cool in the pan for 10 minutes before lifting onto a wire rack to cool completely before slicing."
+    ]
+  },
+  {
+    "title": "Gajar ka halwa",
+    "summary": "Slow-braised grated red winter carrots cooked down in whole milk, ghee, cardamom, and toasted pistachios.",
+    "category": "DESSERT",
+    "difficulty": "MEDIUM",
+    "prepMinutes": 20,
+    "cookMinutes": 50,
+    "servings": 6,
+    "authorIndex": 3,
+    "status": "PENDING",
+    "rejectionReason": null,
+    "ingredients": [
+      "1 kg tender red carrots, peeled and grated",
+      "1 litre full-fat whole milk",
+      "3/4 cup sugar (adjust to carrot sweetness)",
+      "4 tbsp ghee",
+      "1/2 tsp freshly ground green cardamom",
+      "1/4 cup slivered almonds and pistachios"
+    ],
+    "instructions": [
+      "Combine the grated carrots and milk in a wide heavy kadhai over medium heat and bring to a gentle simmer, stirring often so the bottom never catches.",
+      "Cook for 35 minutes until almost all the milk evaporates into rich solids clinging to the carrots.",
+      "Stir in the ghee and saute for 6 minutes until the halwa takes on a glossy sheen.",
+      "Add the sugar; the mixture will loosen briefly, so keep cooking and stirring for another 8 minutes until thick again.",
+      "Mix in freshly ground cardamom and roasted nuts, and serve warm."
+    ]
+  },
+  {
+    "title": "Masala chai",
+    "summary": "Brisk black Assam tea brewed with crushed fresh ginger, green cardamom pods, milk, and raw sugar.",
+    "category": "BEVERAGE",
+    "difficulty": "EASY",
+    "prepMinutes": 5,
+    "cookMinutes": 8,
+    "servings": 2,
+    "authorIndex": 0,
+    "status": "PENDING",
+    "rejectionReason": null,
+    "ingredients": [
+      "1 cup water",
+      "1 cup whole milk",
+      "2 tsp loose Assam black tea (CTC)",
+      "1-inch piece fresh ginger, lightly crushed",
+      "3 green cardamom pods, bruised",
+      "2 tsp sugar or jaggery to taste"
+    ],
+    "instructions": [
+      "Bring the water, crushed ginger, and bruised cardamom pods to a rolling boil in a small saucepan for 2 minutes so the spice oils infuse.",
+      "Add the loose Assam tea leaves and simmer for 1 minute until the liquor turns deep amber.",
+      "Pour in the milk and sugar, bring the chai up to a steady simmer, and boil gently for 3 minutes until creamy and fragrant.",
+      "Strain immediately through a fine mesh strainer into warm cups."
+    ]
+  },
+  {
+    "title": "Mango lassi",
+    "summary": "Chilled, silky yogurt drink blended with sweet Alphonso mango puree, milk, and a whisper of cardamom.",
+    "category": "BEVERAGE",
+    "difficulty": "EASY",
+    "prepMinutes": 5,
+    "cookMinutes": 0,
+    "servings": 2,
+    "authorIndex": 4,
+    "status": "PENDING",
+    "rejectionReason": null,
+    "ingredients": [
+      "1 cup ripe sweet mango chunks or Alphonso pulp, chilled",
+      "1 cup cold plain whole-milk yogurt",
+      "1/3 cup cold milk",
+      "1 to 2 tbsp honey or sugar to taste",
+      "1/4 tsp ground cardamom"
+    ],
+    "instructions": [
+      "Place the chilled mango, plain yogurt, cold milk, sweetener, and cardamom in a blender.",
+      "Blend on high for 45 seconds until completely frothy and smooth, adjusting milk if you prefer a thinner pour.",
+      "Pour into chilled glasses and serve immediately."
+    ]
+  },
+  {
+    "title": "Vegetable upma",
+    "summary": "Savory toasted semolina cooked with mixed vegetables, curry leaves, mustard seeds, and ginger.",
+    "category": "BREAKFAST",
+    "difficulty": "EASY",
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "servings": 3,
+    "authorIndex": 2,
+    "status": "REJECTED",
+    "rejectionReason": "Please include exact water-to-semolina ratio and roast duration in the instructions.",
+    "ingredients": [
+      "1 cup coarse semolina (rava)",
+      "1/2 cup mixed diced carrots and green peas",
+      "1 small onion, finely chopped",
+      "1 tsp mustard seeds and 1 tsp urad dal",
+      "8 curry leaves",
+      "2 tbsp ghee or oil"
+    ],
+    "instructions": [
+      "Dry roast the semolina until aromatic and set aside.",
+      "Temper mustard seeds, urad dal, curry leaves, onion, and vegetables in ghee, add boiling water, and stir in the roasted semolina until fluffy."
+    ]
+  }
+]

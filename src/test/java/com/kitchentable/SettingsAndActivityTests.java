@@ -5,6 +5,10 @@ import com.kitchentable.activity.ActivityLogRepository;
 import com.kitchentable.activity.ActivityRecordedEvent;
 import com.kitchentable.activity.ActivityService;
 import com.kitchentable.activity.ActivityType;
+import com.kitchentable.feedback.CommentRepository;
+import com.kitchentable.feedback.RatingRepository;
+import com.kitchentable.recipe.RecipePhotoRepository;
+import com.kitchentable.recipe.RecipeRepository;
 import com.kitchentable.settings.SettingsForm;
 import com.kitchentable.settings.SettingsService;
 import com.kitchentable.settings.SiteSettings;
@@ -56,10 +60,26 @@ class SettingsAndActivityTests {
     private PasswordEncoder passwordEncoder;
 
     @Autowired
+    private CommentRepository commentRepository;
+
+    @Autowired
+    private RatingRepository ratingRepository;
+
+    @Autowired
+    private RecipePhotoRepository photoRepository;
+
+    @Autowired
+    private RecipeRepository recipeRepository;
+
+    @Autowired
     private PlatformTransactionManager transactionManager;
 
     @BeforeEach
     void resetState() {
+        commentRepository.deleteAll();
+        ratingRepository.deleteAll();
+        photoRepository.deleteAll();
+        recipeRepository.deleteAll();
         activityLogRepository.deleteAll();
         settingRepository.deleteAll();
         userRepository.deleteAll();
