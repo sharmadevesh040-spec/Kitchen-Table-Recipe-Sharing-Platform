@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editing} ? 'Edit recipe' : 'Share recipe')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container narrow">
+    <h1 th:text="${editing} ? 'Edit recipe' : 'Share a recipe'">Share a recipe</h1>
+    <div th:replace="~{fragments/flash :: messages}"></div>
+
+    <form th:action="${editing} ? @{/recipes/{id}/edit(id=${recipeId})} : @{/recipes/new}"
+          th:object="${form}"
+          method="post"
+          enctype="multipart/form-data"
+          class="card form-card">
+
+        <div th:replace="~{fragments/form-field :: textField('title', 'Title', 'text', 'off')}"></div>
+
+        <div class="form-field">
+            <label for="summary">Summary</label>
+            <textarea id="summary" name="summary" rows="2"
+                      th:text="*{summary}"
+                      th:classappend="${#fields.hasErrors('summary')} ? ' input-error' : ''"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('summary')}" th:errors="*{summary}"></p>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label for="category">Category</label>
+                <select id="category" name="category" th:classappend="${#fields.hasErrors('category')} ? ' input-error' : ''">
+                    <option th:each="c : ${categories}"
+                            th:value="${c.name()}"
+                            th:text="${c.label}"
+                            th:selected="${form.category == c}"></option>
+                </select>
+                <p class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></p>
+            </div>
+
+            <div class="form-field">
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty" name="difficulty" th:classappend="${#fields.hasErrors('difficulty')} ? ' input-error' : ''">
+                    <option th:each="d : ${difficulties}"
+                            th:value="${d.name()}"
+                            th:text="${d.label}"
+                            th:selected="${form.difficulty == d}"></option>
+                </select>
+                <p class="field-error" th:if="${#fields.hasErrors('difficulty')}" th:errors="*{difficulty}"></p>
+            </div>
+        </div>
+
+        <div class="form-row three-col">
+            <div th:replace="~{fragments/form-field :: textField('prepMinutes', 'Prep minutes', 'number', 'off')}"></div>
+            <div th:replace="~{fragments/form-field :: textField('cookMinutes', 'Cook minutes', 'number', 'off')}"></div>
+            <div th:replace="~{fragments/form-field :: textField('servings', 'Servings', 'number', 'off')}"></div>
+        </div>
+
+        <div class="form-field">
+            <label for="ingredients">Ingredients (one per line, at least 2)</label>
+            <textarea id="ingredients" name="ingredients" rows="6"
+                      th:text="*{ingredients}"
+                      th:classappend="${#fields.hasErrors('ingredients')} ? ' input-error' : ''"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('ingredients')}" th:errors="*{ingredients}"></p>
+        </div>
+
+        <div class="form-field">
+            <label for="instructions">Instructions (one step per line, at least 2)</label>
+            <textarea id="instructions" name="instructions" rows="6"
+                      th:text="*{instructions}"
+                      th:classappend="${#fields.hasErrors('instructions')} ? ' input-error' : ''"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('instructions')}" th:errors="*{instructions}"></p>
+        </div>
+
+        <div th:if="${editing and !#lists.isEmpty(existingPhotos)}" class="form-field">
+            <span class="field-label">Current photos</span>
+            <div class="photo-edit-grid">
+                <label th:each="p : ${existingPhotos}" class="photo-edit-item">
+                    <img th:src="${p.url}" th:alt="${p.altText}" class="thumb-sm">
+                    <span>
+                        <input type="checkbox" name="removePhotoIds" th:value="${p.id}">
+                        Remove
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label for="photos">Photos (JPEG, PNG, or WebP, max 5 MB each, up to <span th:text="${maxPhotos}">5</span> total)</label>
+            <input id="photos" name="photos" type="file" multiple accept="image/jpeg,image/png,image/webp">
+            <p class="field-error" th:if="${photoError}" th:text="${photoError}"></p>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary" th:text="${editing} ? 'Save changes' : 'Share recipe'">Share recipe</button>
+            <a th:href="@{/my/recipes}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

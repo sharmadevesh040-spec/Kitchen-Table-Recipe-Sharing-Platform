@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="pager(pagination, baseUrl)" th:if="${pagination.totalPages > 1}" class="pagination" aria-label="Pagination">
+    <a th:if="${pagination.hasPrevious}"
+       th:href="@{${baseUrl}(page=${pagination.previousPage})}"
+       class="page-link">Previous</a>
+    <span th:unless="${pagination.hasPrevious}" class="page-link disabled" aria-disabled="true">Previous</span>
+
+    <th:block th:each="p : ${pagination.pages}">
+        <span th:if="${p.current}" class="page-link current" aria-current="page" th:text="${p.displayNumber}">1</span>
+        <a th:unless="${p.current}"
+           th:href="@{${baseUrl}(page=${p.number})}"
+           class="page-link"
+           th:text="${p.displayNumber}">2</a>
+    </th:block>
+
+    <a th:if="${pagination.hasNext}"
+       th:href="@{${baseUrl}(page=${pagination.nextPage})}"
+       class="page-link">Next</a>
+    <span th:unless="${pagination.hasNext}" class="page-link disabled" aria-disabled="true">Next</span>
+</nav>
+</body>
+</html>

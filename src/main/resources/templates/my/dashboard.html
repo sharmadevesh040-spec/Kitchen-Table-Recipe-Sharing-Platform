@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="container">
+    <div class="page-head">
+        <h1>My dashboard</h1>
+        <div class="page-actions">
+            <a th:href="@{/my/recipes}" class="btn btn-secondary">All my recipes</a>
+            <a th:href="@{/recipes/new}" class="btn btn-primary">Share a recipe</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/flash :: messages}"></div>
+
+    <section class="stats-grid" aria-label="Recipe summary counts">
+        <div class="card stat-card">
+            <span class="stat-label">My recipes</span>
+            <strong class="stat-value num" th:text="${dashboard.totalRecipes}">0</strong>
+        </div>
+        <div class="card stat-card">
+            <span class="stat-label">Approved</span>
+            <strong class="stat-value num" th:text="${dashboard.approvedCount}">0</strong>
+        </div>
+        <div class="card stat-card">
+            <span class="stat-label">Pending</span>
+            <strong class="stat-value num" th:text="${dashboard.pendingCount}">0</strong>
+        </div>
+        <div class="card stat-card">
+            <span class="stat-label">Rejected</span>
+            <strong class="stat-value num" th:text="${dashboard.rejectedCount}">0</strong>
+        </div>
+        <div class="card stat-card">
+            <span class="stat-label">Ratings received</span>
+            <strong class="stat-value num" th:text="${dashboard.ratingsReceived}">0</strong>
+        </div>
+        <div class="card stat-card">
+            <span class="stat-label">Comments received</span>
+            <strong class="stat-value num" th:text="${dashboard.commentsReceived}">0</strong>
+        </div>
+    </section>
+
+    <section class="card section-block">
+        <h2>Average rating across approved recipes</h2>
+        <p class="avg-highlight num" th:text="${dashboard.averageRatingDisplay}">No ratings yet</p>
+    </section>
+
+    <section class="card section-block">
+        <h2>Recipes needing attention</h2>
+        <p th:if="${#lists.isEmpty(dashboard.rejectedRecipes)}" class="muted">No rejected recipes right now.</p>
+        <ul th:unless="${#lists.isEmpty(dashboard.rejectedRecipes)}" class="attention-list">
+            <li th:each="item : ${dashboard.rejectedRecipes}" class="attention-item">
+                <div>
+                    <strong th:text="${item.title}">Recipe</strong>
+                    <p class="rejection-note" th:text="${item.rejectionReason}">Reason</p>
+                </div>
+                <a th:href="@{/recipes/{id}/edit(id=${item.id})}" class="btn btn-sm btn-secondary">Edit</a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="card section-block">
+        <h2>Recent ratings and comments on my recipes</h2>
+        <p th:if="${#lists.isEmpty(dashboard.recentFeedback)}" class="muted">No ratings or comments yet.</p>
+        <div th:unless="${#lists.isEmpty(dashboard.recentFeedback)}" class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>From</th>
+                    <th>Recipe</th>
+                    <th>Details</th>
+                    <th>When</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="fb : ${dashboard.recentFeedback}">
+                    <td th:text="${fb.kindLabel}">Rating</td>
+                    <td th:text="${fb.actorName}">User</td>
+                    <td><a th:href="@{/recipes/{id}(id=${fb.recipeId})}" th:text="${fb.recipeTitle}">Recipe</a></td>
+                    <td th:text="${fb.summaryText}">5 / 5 stars</td>
+                    <td class="num" th:text="${fb.formattedTime}">5 Dec 2026</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
