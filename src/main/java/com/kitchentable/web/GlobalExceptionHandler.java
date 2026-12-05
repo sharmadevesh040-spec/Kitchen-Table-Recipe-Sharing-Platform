@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
@@ -21,8 +22,15 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    private final GlobalModelAdvice globalModelAdvice;
+
+    public GlobalExceptionHandler(GlobalModelAdvice globalModelAdvice) {
+        this.globalModelAdvice = globalModelAdvice;
+    }
+
     @ExceptionHandler({ResourceNotFoundException.class, NoResourceFoundException.class})
-    public String handleNotFound(HttpServletResponse response) {
+    public String handleNotFound(HttpServletResponse response, Model model) {
+        model.addAttribute("site", globalModelAdvice.siteModel());
         response.setStatus(HttpStatus.NOT_FOUND.value());
         return "error/404";
     }
@@ -53,8 +61,9 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public String handleUnexpected(Exception ex, HttpServletResponse response) {
+    public String handleUnexpected(Exception ex, HttpServletResponse response, Model model) {
         log.error("Unhandled server error", ex);
+        model.addAttribute("site", globalModelAdvice.siteModel());
         response.setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
         return "error/500";
     }

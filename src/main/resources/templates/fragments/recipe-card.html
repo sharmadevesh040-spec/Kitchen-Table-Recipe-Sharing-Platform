@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<article th:fragment="card(recipe)" class="card recipe-card">
+    <a th:href="@{/recipes/{id}(id=${recipe.id})}" class="card-media-link">
+        <img th:if="${recipe.coverUrl != null}"
+             th:src="${recipe.coverUrl}"
+             th:alt="${recipe.title}"
+             class="card-cover">
+        <div th:if="${recipe.coverUrl == null}" class="card-cover placeholder-cover" aria-hidden="true">
+            <span th:text="${recipe.categoryLabel}">Recipe</span>
+        </div>
+    </a>
+    <div class="card-body">
+        <p class="card-kicker">
+            <span th:text="${recipe.categoryLabel}">Main course</span>
+            <span aria-hidden="true">·</span>
+            <span th:text="${recipe.difficultyLabel}">Easy</span>
+        </p>
+        <h2 class="card-title">
+            <a th:href="@{/recipes/{id}(id=${recipe.id})}" th:text="${recipe.title}">Recipe title</a>
+        </h2>
+        <p class="card-summary" th:text="${recipe.summary}">Summary</p>
+        <div class="card-meta">
+            <span th:text="${'By ' + recipe.authorName}">By Author</span>
+            <span class="num" th:text="${recipe.totalMinutes + ' min'}">30 min</span>
+        </div>
+        <div class="card-meta">
+            <span class="rating-summary">
+                <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/>
+                </svg>
+                <span class="num" th:text="${recipe.averageRatingText}">4.5</span>
+                <span class="muted num" th:text="${'(' + recipe.ratingCount + ')'}">(2)</span>
+            </span>
+            <span class="muted num" th:text="${recipe.commentCount + ' comments'}">0 comments</span>
+        </div>
+    </div>
+</article>
+</body>
+</html>

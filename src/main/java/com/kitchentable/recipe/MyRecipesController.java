@@ -47,7 +47,7 @@ public class MyRecipesController {
     ) {
         Page<MyRecipeRow> recipes = recipeService.myRecipes(principal.getId(), page);
         model.addAttribute("recipes", recipes.getContent());
-        model.addAttribute("pagination", PaginationView.of(recipes));
+        model.addAttribute("pagination", PaginationView.of(recipes, "/my/recipes"));
         return "my/recipes";
     }
 
