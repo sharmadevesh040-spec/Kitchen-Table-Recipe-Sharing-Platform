@@ -11,10 +11,10 @@ public record SettingsForm(
         @Size(min = 2, max = 40, message = "Site name must be between 2 and 40 characters.")
         String siteName,
 
-        boolean registrationOpen,
-        boolean recipesAutoApprove,
-        boolean ratingsEnabled,
-        boolean commentsEnabled,
+        Boolean registrationOpen,
+        Boolean recipesAutoApprove,
+        Boolean ratingsEnabled,
+        Boolean commentsEnabled,
 
         @NotNull(message = "Page size is required.")
         @Min(value = 6, message = "Page size must be between 6 and 48.")
@@ -26,4 +26,19 @@ public record SettingsForm(
         @Max(value = 8, message = "Max photos must be between 1 and 8.")
         Integer recipesMaxPhotos
 ) {
+    public boolean isRegistrationOpenFlag() {
+        return Boolean.TRUE.equals(registrationOpen);
+    }
+
+    public boolean isRecipesAutoApproveFlag() {
+        return Boolean.TRUE.equals(recipesAutoApprove);
+    }
+
+    public boolean isRatingsEnabledFlag() {
+        return Boolean.TRUE.equals(ratingsEnabled);
+    }
+
+    public boolean isCommentsEnabledFlag() {
+        return Boolean.TRUE.equals(commentsEnabled);
+    }
 }

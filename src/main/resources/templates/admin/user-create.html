@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create user')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div class="container admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar(${activeNav})}"></aside>
+    <main id="main" class="admin-main narrow-inner">
+        <h1>Create user</h1>
+        <form th:action="@{/admin/users/new}" th:object="${form}" method="post" class="card form-card">
+            <div th:replace="~{fragments/form-field :: textField('name', 'Name', 'text', 'off')}"></div>
+            <div th:replace="~{fragments/form-field :: textField('email', 'Email', 'email', 'off')}"></div>
+
+            <div class="form-field">
+                <label for="role">Role</label>
+                <select id="role" name="role">
+                    <option th:each="r : ${roles}"
+                            th:value="${r.name()}"
+                            th:text="${r.label}"
+                            th:selected="${form.role == r}"></option>
+                </select>
+                <p class="field-error" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></p>
+            </div>
+
+            <div th:replace="~{fragments/form-field :: textField('password', 'Password (8 or more characters)', 'password', 'new-password')}"></div>
+
+            <div class="form-field checkbox-field">
+                <label for="enabled">
+                    <input id="enabled" name="enabled" type="checkbox" value="true" th:checked="${form.isEnabledFlag()}">
+                    Account enabled
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Create user</button>
+                <a th:href="@{/admin/users}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </main>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

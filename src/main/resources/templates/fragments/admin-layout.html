@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(activeNav)" class="admin-sidebar" aria-label="Admin sections">
+    <nav class="admin-nav">
+        <a th:href="@{/admin}" th:classappend="${activeNav == 'overview'} ? ' active' : ''">Overview</a>
+        <a th:href="@{/admin/users}" th:classappend="${activeNav == 'users'} ? ' active' : ''">Users</a>
+        <a th:href="@{/admin/recipes}" th:classappend="${activeNav == 'recipes'} ? ' active' : ''">Recipes</a>
+        <a th:href="@{/admin/settings}" th:classappend="${activeNav == 'settings'} ? ' active' : ''">Settings</a>
+        <a th:href="@{/admin/statistics}" th:classappend="${activeNav == 'statistics'} ? ' active' : ''">Statistics</a>
+        <a th:href="@{/admin/activity}" th:classappend="${activeNav == 'activity'} ? ' active' : ''">Activity</a>
+    </nav>
+</aside>
+</body>
+</html>

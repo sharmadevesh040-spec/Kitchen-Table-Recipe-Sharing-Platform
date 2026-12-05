@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Recipe moderation')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div class="container admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar(${activeNav})}"></aside>
+    <main id="main" class="admin-main">
+        <h1>Recipe management</h1>
+        <div th:replace="~{fragments/flash :: messages}"></div>
+
+        <div class="card filter-tabs">
+            <nav class="tab-links" aria-label="Filter recipes by status">
+                <a th:href="@{/admin/recipes(status='PENDING', q=${q})}"
+                   th:classappend="${selectedStatus == 'PENDING'} ? ' active' : ''">Pending</a>
+                <a th:href="@{/admin/recipes(status='APPROVED', q=${q})}"
+                   th:classappend="${selectedStatus == 'APPROVED'} ? ' active' : ''">Approved</a>
+                <a th:href="@{/admin/recipes(status='REJECTED', q=${q})}"
+                   th:classappend="${selectedStatus == 'REJECTED'} ? ' active' : ''">Rejected</a>
+                <a th:href="@{/admin/recipes(status='ALL', q=${q})}"
+                   th:classappend="${selectedStatus == 'ALL'} ? ' active' : ''">All</a>
+            </nav>
+
+            <form th:action="@{/admin/recipes}" method="get" class="inline-search">
+                <input type="hidden" name="status" th:value="${selectedStatus}">
+                <label for="recipe-q" class="sr-only">Search recipes by title or author</label>
+                <input id="recipe-q" name="q" type="search" th:value="${q}" placeholder="Search title or author">
+                <button type="submit" class="btn btn-secondary">Search</button>
+                <a th:if="${q != null}" th:href="@{/admin/recipes(status=${selectedStatus})}" class="btn btn-secondary">Clear</a>
+            </form>
+        </div>
+
+        <div class="table-wrap card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(recipes)}">
+                    <td colspan="6" class="muted">No recipes in this view.</td>
+                </tr>
+                <tr th:each="r : ${recipes}">
+                    <td><a th:href="@{/recipes/{id}(id=${r.id})}" th:text="${r.title}">Recipe</a></td>
+                    <td th:text="${r.authorName}">Author</td>
+                    <td th:text="${r.categoryLabel}">Main course</td>
+                    <td class="num" th:text="${r.submittedDate}">5 Dec 2026</td>
+                    <td>
+                        <span class="badge" th:classappend="${r.statusCssClass}" th:text="${r.statusLabel}">Pending</span>
+                    </td>
+                    <td>
+                        <div class="row-actions">
+                            <a th:href="@{/recipes/{id}(id=${r.id})}" class="btn btn-sm btn-secondary">View</a>
+
+                            <form th:if="${r.canApprove}"
+                                  th:action="@{/admin/recipes/{id}/approve(id=${r.id})}"
+                                  method="post"
+                                  class="inline-form">
+                                <input type="hidden" name="status" th:value="${selectedStatus}">
+                                <input type="hidden" name="q" th:value="${q}">
+                                <input type="hidden" name="page" th:value="${pagination.currentPage}">
+                                <button type="submit" class="btn btn-sm btn-approve">Approve</button>
+                            </form>
+
+                            <details th:if="${r.canReject}" class="inline-confirm">
+                                <summary class="btn btn-sm btn-secondary">Reject</summary>
+                                <div class="confirm-panel">
+                                    <form th:action="@{/admin/recipes/{id}/reject(id=${r.id})}" method="post">
+                                        <input type="hidden" name="status" th:value="${selectedStatus}">
+                                        <input type="hidden" name="q" th:value="${q}">
+                                        <input type="hidden" name="page" th:value="${pagination.currentPage}">
+                                        <label th:for="${'reason-' + r.id}">Reason (at least 5 characters)</label>
+                                        <textarea th:id="${'reason-' + r.id}" name="reason" rows="2" minlength="5" required></textarea>
+                                        <button type="submit" class="btn btn-sm btn-danger">Confirm reject</button>
+                                    </form>
+                                </div>
+                            </details>
+
+                            <details class="inline-confirm">
+                                <summary class="btn btn-sm btn-danger">Delete</summary>
+                                <div class="confirm-panel">
+                                    <p>Delete <strong th:text="${r.title}">recipe</strong> permanently?</p>
+                                    <form th:action="@{/admin/recipes/{id}/delete(id=${r.id})}" method="post">
+                                        <input type="hidden" name="status" th:value="${selectedStatus}">
+                                        <input type="hidden" name="q" th:value="${q}">
+                                        <input type="hidden" name="page" th:value="${pagination.currentPage}">
+                                        <button type="submit" class="btn btn-sm btn-danger">Confirm delete</button>
+                                    </form>
+                                </div>
+                            </details>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:replace="~{fragments/pagination :: pager(${pagination})}"></div>
+    </main>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

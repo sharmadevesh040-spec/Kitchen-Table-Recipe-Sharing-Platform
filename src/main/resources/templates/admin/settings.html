@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('System settings')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div class="container admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar(${activeNav})}"></aside>
+    <main id="main" class="admin-main narrow-inner">
+        <h1>System settings</h1>
+        <div th:replace="~{fragments/flash :: messages}"></div>
+
+        <form th:action="@{/admin/settings}" th:object="${form}" method="post" class="card form-card">
+            <div th:replace="~{fragments/form-field :: textField('siteName', 'Site name (2 to 40 characters)', 'text', 'off')}"></div>
+
+            <div class="form-field checkbox-field">
+                <label for="registrationOpen">
+                    <input id="registrationOpen" name="registrationOpen" type="checkbox" value="true" th:checked="*{isRegistrationOpenFlag()}">
+                    Registration open for new users
+                </label>
+            </div>
+
+            <div class="form-field checkbox-field">
+                <label for="recipesAutoApprove">
+                    <input id="recipesAutoApprove" name="recipesAutoApprove" type="checkbox" value="true" th:checked="*{isRecipesAutoApproveFlag()}">
+                    Auto-approve shared and edited recipes
+                </label>
+            </div>
+
+            <div class="form-field checkbox-field">
+                <label for="ratingsEnabled">
+                    <input id="ratingsEnabled" name="ratingsEnabled" type="checkbox" value="true" th:checked="*{isRatingsEnabledFlag()}">
+                    Allow ratings on approved recipes
+                </label>
+            </div>
+
+            <div class="form-field checkbox-field">
+                <label for="commentsEnabled">
+                    <input id="commentsEnabled" name="commentsEnabled" type="checkbox" value="true" th:checked="*{isCommentsEnabledFlag()}">
+                    Allow comments on approved recipes
+                </label>
+            </div>
+
+            <div class="form-row">
+                <div th:replace="~{fragments/form-field :: textField('recipesPageSize', 'Recipes per page (6 to 48)', 'number', 'off')}"></div>
+                <div th:replace="~{fragments/form-field :: textField('recipesMaxPhotos', 'Max photos per recipe (1 to 8)', 'number', 'off')}"></div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save settings</button>
+            </div>
+        </form>
+    </main>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

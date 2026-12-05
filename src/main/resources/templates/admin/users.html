@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Users')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div class="container admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar(${activeNav})}"></aside>
+    <main id="main" class="admin-main">
+        <div class="page-head">
+            <h1>User management</h1>
+            <a th:href="@{/admin/users/new}" class="btn btn-primary">Create user</a>
+        </div>
+
+        <div th:replace="~{fragments/flash :: messages}"></div>
+
+        <form th:action="@{/admin/users}" method="get" class="card inline-search">
+            <label for="user-q" class="sr-only">Search users by name or email</label>
+            <input id="user-q" name="q" type="search" th:value="${q}" placeholder="Search by name or email">
+            <button type="submit" class="btn btn-secondary">Search</button>
+            <a th:if="${q != null}" th:href="@{/admin/users}" class="btn btn-secondary">Clear</a>
+        </form>
+
+        <div class="table-wrap card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th class="num">Recipes</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(users)}">
+                    <td colspan="7" class="muted">No users found.</td>
+                </tr>
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.name}">Name</td>
+                    <td th:text="${u.email}">email@example.com</td>
+                    <td th:text="${u.roleLabel}">User</td>
+                    <td th:text="${u.statusLabel}">Enabled</td>
+                    <td class="num" th:text="${u.joinedDate}">5 Dec 2026</td>
+                    <td class="num" th:text="${u.recipeCount}">0</td>
+                    <td>
+                        <div class="row-actions">
+                            <a th:href="@{/admin/users/{id}/edit(id=${u.id})}" class="btn btn-sm btn-secondary">Edit</a>
+                            <details class="inline-confirm">
+                                <summary class="btn btn-sm btn-danger">Delete</summary>
+                                <div class="confirm-panel">
+                                    <p>Delete <strong th:text="${u.name}">user</strong> and all their recipes?</p>
+                                    <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post">
+                                        <button type="submit" class="btn btn-sm btn-danger">Confirm delete</button>
+                                    </form>
+                                </div>
+                            </details>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:replace="~{fragments/pagination :: pager(${pagination})}"></div>
+    </main>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

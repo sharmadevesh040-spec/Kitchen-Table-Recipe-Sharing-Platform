@@ -48,22 +48,26 @@ public class SettingsService {
     @Transactional
     public void update(SettingsForm form, User actor) {
         String cleanName = form.siteName().trim();
+        boolean regOpen = form.isRegistrationOpenFlag();
+        boolean autoApprove = form.isRecipesAutoApproveFlag();
+        boolean ratingsOn = form.isRatingsEnabledFlag();
+        boolean commentsOn = form.isCommentsEnabledFlag();
         List<SystemSetting> entries = List.of(
                 new SystemSetting(SiteSettings.KEY_SITE_NAME, cleanName),
-                new SystemSetting(SiteSettings.KEY_REGISTRATION_OPEN, Boolean.toString(form.registrationOpen())),
-                new SystemSetting(SiteSettings.KEY_RECIPES_AUTO_APPROVE, Boolean.toString(form.recipesAutoApprove())),
-                new SystemSetting(SiteSettings.KEY_RATINGS_ENABLED, Boolean.toString(form.ratingsEnabled())),
-                new SystemSetting(SiteSettings.KEY_COMMENTS_ENABLED, Boolean.toString(form.commentsEnabled())),
+                new SystemSetting(SiteSettings.KEY_REGISTRATION_OPEN, Boolean.toString(regOpen)),
+                new SystemSetting(SiteSettings.KEY_RECIPES_AUTO_APPROVE, Boolean.toString(autoApprove)),
+                new SystemSetting(SiteSettings.KEY_RATINGS_ENABLED, Boolean.toString(ratingsOn)),
+                new SystemSetting(SiteSettings.KEY_COMMENTS_ENABLED, Boolean.toString(commentsOn)),
                 new SystemSetting(SiteSettings.KEY_RECIPES_PAGE_SIZE, Integer.toString(form.recipesPageSize())),
                 new SystemSetting(SiteSettings.KEY_RECIPES_MAX_PHOTOS, Integer.toString(form.recipesMaxPhotos()))
         );
         repository.saveAll(entries);
         cached = new SiteSettings(
                 cleanName,
-                form.registrationOpen(),
-                form.recipesAutoApprove(),
-                form.ratingsEnabled(),
-                form.commentsEnabled(),
+                regOpen,
+                autoApprove,
+                ratingsOn,
+                commentsOn,
                 form.recipesPageSize(),
                 form.recipesMaxPhotos()
         );

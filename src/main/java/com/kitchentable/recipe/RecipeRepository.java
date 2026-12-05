@@ -76,7 +76,7 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long>, JpaSpecif
             @Param("status") RecipeStatus status
     );
 
-    @Modifying
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update Recipe r set r.reviewedBy = null where r.reviewedBy.id = :userId")
     void clearReviewedByUserId(@Param("userId") Long userId);
 }
