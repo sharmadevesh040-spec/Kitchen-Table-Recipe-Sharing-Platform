@@ -8,4 +8,4 @@
 - [x] (f) admin users, recipes, settings
 - [x] (g) admin statistics and live activity
 - [x] (h) seed data, styling, error pages
-- [ ] (i) remaining tests, README, final checks
+- [x] (i) remaining tests, README, final checks
